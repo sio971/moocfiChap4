@@ -1,0 +1,13 @@
+FROM golang:1.24
+WORKDIR /myproject
+ENV REQUEST_ORIGIN="http://localhost:5001"
+EXPOSE 8080
+COPY code/example-backend .
+
+RUN go build && \
+    useradd -m appuser && \
+    rm -rf /var/lib/apt/lists/* && \
+    rm -rf ./cache && \
+    apt clean
+USER appuser
+CMD ["./server"]
