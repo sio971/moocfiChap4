@@ -7,7 +7,7 @@ COPY code/example-backend .
 RUN go build && \
     useradd -m appuser && \
     rm -rf /var/lib/apt/lists/* && \
-    rm -rf ./cache && \
+    rm -rf ./cache common controller go.mod go.sum pgconnection router && \
     apt clean
 USER appuser
 CMD ["./server"]
